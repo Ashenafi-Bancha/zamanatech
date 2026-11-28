@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src" / "site.html"
 WEB = ROOT / "website"
 SITE = "https://www.zamanatech.com"
-VERSION = "20261208"
+VERSION = "20261209"
 
 # ---------------------------------------------------------------------------
 # Pages
@@ -31,7 +31,12 @@ VERSION = "20261208"
 PAGES = {
     "": ("Home", "ZamanaTech — Innovating Beyond Tomorrow",
          "Zamana Technologies PLC is a technology and innovation company in Wolaita Sodo, Ethiopia, building software, AI, cloud and secure digital solutions.",
-         ["Hero", "Clients", "Services", "Why a website", "Work / Portfolio", "Why ZamanaTech", "Testimonials"]),
+         # every page's sections, in the same order as the header menu
+         ["Hero", "Clients",
+          "About", "Expertise", "Why ZamanaTech",            # About
+          "Services", "Why a website", "Branding",            # Services
+          "Work / Portfolio", "Testimonials",                 # Work
+          "Team", "Approach", "FAQ", "Contact"]),
     "about": ("About", "About Us | ZamanaTech",
               "Learn about Zamana Technologies PLC, a technology and innovation company in Wolaita Sodo, Ethiopia: our vision, mission, values and expertise.",
               ["About", "Expertise", "Why ZamanaTech"]),
@@ -65,7 +70,6 @@ LINKS = {
     "#branding": "/branding", "#why-website": "/services#why-website", "#expertise": "/about#expertise",
 }
 NAV = ["", "about", "services", "work", "team", "approach", "faq"]
-HOME_WORK_CARDS = 3
 JSONLD = ('<script type="application/ld+json">' + json.dumps({
     "@context": "https://schema.org", "@type": "Organization", "name": "Zamana Technologies PLC",
     "alternateName": "ZamanaTech", "url": SITE + "/", "logo": SITE + "/assets/android-chrome-512x512.png",
@@ -152,14 +156,6 @@ def build_page(slug, src, sections):
     body = []
     for n, name in enumerate(wanted):
         block = sections[name]
-        if slug == "" and name == "Services":
-            block = re.sub(r'\n        <div class="offers">.*?\n        </div>\n(?=      </div>\n    </section>)', "\n", block, flags=re.S)
-            block = block.replace("\n      </div>\n    </section>", '\n        <p class="more-link reveal"><a href="/services" class="btn btn-outline-dark">Explore all services <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg></a></p>\n      </div>\n    </section>', 1)
-        if slug == "" and name == "Work / Portfolio":
-            cards = re.findall(r'(?m)^          <!-- [^>]+ -->\n          <article class="work-card.*?</article>\n\n?', block, re.S)
-            for c in cards[HOME_WORK_CARDS:]:
-                block = block.replace(c, "")
-            block = block.replace("\n      </div>\n    </section>", '\n        <p class="more-link reveal"><a href="/work" class="btn btn-outline-dark">See all projects <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg></a></p>\n      </div>\n    </section>', 1)
         if slug and n == 0:
             # the page's main section: h2 -> h1, room for the fixed header
             block = re.sub(r'<section class="section ', '<section class="section page-first ', block, count=1)
