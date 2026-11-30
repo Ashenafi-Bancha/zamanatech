@@ -1337,3 +1337,25 @@ html[lang="am"] .page-first h1 { letter-spacing: 0; line-height: 1.28; font-size
 .work-card:hover .w-visual--shot img { transform: scale(1.04); }
 .w-visual:not(.w-visual--shot) { aspect-ratio: 16 / 10; min-height: 0; }
 .socials .soc--tiktok { --brand: #000000; border-color: rgba(255, 255, 255, .22); }
+
+/* =========================================================
+   Smooth page transitions
+   ========================================================= */
+@view-transition { navigation: auto; }
+.site-header { view-transition-name: site-header; }
+.mobile-bar { view-transition-name: mobile-bar; }
+.wa-fab { view-transition-name: wa-fab; }
+::view-transition-old(root) { animation: vt-out .2s ease-in both; }
+::view-transition-new(root) { animation: vt-in .38s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-8px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(12px); } }
+
+/* Fallback for browsers without view transitions */
+html.page-fade main { animation: vt-in .38s cubic-bezier(.2, .7, .2, 1) both; }
+html.page-leaving main { opacity: 0; transform: translateY(-8px); transition: opacity .18s ease-in, transform .18s ease-in; }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  html.page-fade main { animation: none; }
+}

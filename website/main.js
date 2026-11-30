@@ -120,6 +120,25 @@
   const langSwitch = document.querySelector('.lang-switch');
   if (langSwitch) langSwitch.addEventListener('click', () => { langSwitch.hash = location.hash; });
 
+  /* Smooth page changes. Modern browsers use the CSS view transition; others get a short fade. */
+  const nativeTransitions = 'onpagereveal' in window;
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!nativeTransitions && !calm) {
+    document.documentElement.classList.add('page-fade');
+    window.addEventListener('pageshow', () => document.documentElement.classList.remove('page-leaving'));
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href]');
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (a.target && a.target !== '_self') return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || (url.pathname === location.pathname && url.hash)) return;
+      if (/\.(png|jpe?g|webp|svg|pdf|xml|txt)$/i.test(url.pathname)) return;
+      e.preventDefault();
+      document.documentElement.classList.add('page-leaving');
+      setTimeout(() => { location.href = url.href; }, 180);
+    });
+  }
+
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 })();
