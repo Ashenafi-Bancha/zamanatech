@@ -1441,3 +1441,110 @@ html.page-leaving main { opacity: 0; transform: translateY(-8px); transition: op
 @media (prefers-reduced-motion: reduce) {
   .zl-stage, .zl-layer, .zl-fill, .zl-sw-g, .zl-px, .zl-shadow { animation: none; }
 }
+
+/* =========================================================
+   Premium motion layer
+   (everything here is decoration: the page reads fine without it)
+   ========================================================= */
+
+/* Scroll progress bar */
+.scroll-progress {
+  position: fixed; z-index: 60; left: 0; right: 0; top: env(safe-area-inset-top, 0px); height: 3px;
+  background: linear-gradient(90deg, var(--blue), var(--cyan), var(--orange));
+  transform-origin: 0 50%; transform: scaleX(var(--progress, 0)); pointer-events: none;
+}
+
+/* Fine film grain over the whole page for a richer, less flat look */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 70; pointer-events: none; opacity: .045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Hero: drifting aurora light, mouse parallax, shimmering headline */
+.hero::after {
+  content: ""; position: absolute; z-index: -1; width: 520px; height: 520px; left: -160px; bottom: -220px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 138, 36, .18), transparent 65%); filter: blur(20px);
+  animation: aurora-b 16s ease-in-out infinite alternate;
+}
+.hero-glow { animation: aurora-a 14s ease-in-out infinite alternate; }
+@keyframes aurora-a { to { translate: -90px 60px; scale: 1.15; } }
+@keyframes aurora-b { to { translate: 140px -80px; scale: 1.2; } }
+.hero-visual { translate: calc(var(--px, 0) * 18px) calc(var(--py, 0) * 14px); transition: translate .6s cubic-bezier(.2, .7, .2, 1); }
+.hero-grid { translate: calc(var(--px, 0) * -10px) calc(var(--py, 0) * -8px); transition: translate .8s cubic-bezier(.2, .7, .2, 1); }
+.grad-text { background-size: 220% 100%; animation: shimmer 7s ease-in-out infinite alternate; }
+@keyframes shimmer { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+.grad-text { background-image: linear-gradient(110deg, var(--blue) 0%, var(--cyan) 40%, #7FE4FF 50%, var(--cyan) 60%, var(--blue) 100%); }
+
+/* Buttons: light sweep on hover + magnetic pull (translate set by script) */
+.btn { position: relative; overflow: hidden; isolation: isolate; translate: var(--bx, 0) var(--by, 0); }
+.btn-primary::after, .btn-warm::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .35) 50%, transparent 70%);
+  transform: translateX(-120%); transition: transform .7s ease;
+}
+.btn-primary:hover::after, .btn-warm:hover::after { transform: translateX(120%); }
+
+/* 3D tilt cards with a light that follows the cursor (desktop only, set up by script) */
+.tilt { position: relative; transform-style: preserve-3d; will-change: transform; }
+.tilt.tilt, .tilt.tilt:hover {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+  transition: transform .5s cubic-bezier(.2, .7, .2, 1), box-shadow .4s, border-color .3s;
+}
+.tilt.is-tilting { --lift: -6px; transition: transform .12s linear, box-shadow .4s, border-color .3s; box-shadow: 0 30px 60px -30px rgba(16, 29, 58, .45); }
+.tilt-glare {
+  position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(8, 123, 250, .14), transparent 45%);
+}
+.dark .tilt-glare { background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 200, 255, .16), transparent 45%); }
+.tilt.is-tilting .tilt-glare { opacity: 1; }
+.tilt.is-tilting::after { opacity: 1; }
+.tilt .s-icon, .tilt .b-icon, .tilt .o-icon, .tilt .x-icon, .tilt .avatar { transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.tilt.is-tilting .s-icon, .tilt.is-tilting .b-icon, .tilt.is-tilting .o-icon, .tilt.is-tilting .x-icon, .tilt.is-tilting .avatar { transform: translateZ(30px) scale(1.06); }
+
+/* Glowing gradient border that appears around premium cards on hover */
+.benefit, .service-card, .why-item, .member { background-clip: padding-box; }
+.benefit::before, .why-item::before, .member::before {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0;
+  background: linear-gradient(135deg, var(--cyan), var(--blue) 40%, var(--orange));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  transition: opacity .35s;
+}
+.why-item, .member { position: relative; }
+.benefit:hover::before, .why-item:hover::before, .member:hover::before { opacity: 1; }
+
+/* Section kickers: the little accent line draws in */
+.kicker::before { transform-origin: left; }
+
+/* Scroll-driven reveals (Chrome, Edge, Samsung Internet, Opera; others simply show content) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main .section .reveal, .clients .clients-label, .site-footer .footer-cta > * {
+      animation: reveal-up linear both; animation-timeline: view(); animation-range: entry 0% entry 55%;
+    }
+    @keyframes reveal-up { from { opacity: 0; translate: 0 48px; scale: .97; } to { opacity: 1; translate: 0 0; scale: 1; } }
+    main .section h2.reveal, main .section h1.reveal { animation-name: reveal-title; }
+    @keyframes reveal-title { from { opacity: 0; translate: 0 36px; letter-spacing: .02em; } to { opacity: 1; translate: 0 0; } }
+    .kicker.reveal::before { animation: kicker-line linear both; animation-timeline: view(); animation-range: entry 10% entry 60%; }
+    @keyframes kicker-line { from { scale: 0 1; } to { scale: 1 1; } }
+    /* approach timeline line draws as you scroll */
+    .steps::before { transform-origin: left; animation: line-draw linear both; animation-timeline: view(); animation-range: entry 20% cover 50%; }
+    @keyframes line-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    /* project thumbnails gently zoom out as they come into view */
+    .w-visual--shot img { animation: shot-in linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    @keyframes shot-in { from { scale: 1.12; } to { scale: 1; } }
+  }
+}
+
+/* Stats count-up: tabular digits so numbers don't jiggle */
+.hero-strip dd { font-variant-numeric: tabular-nums; }
+
+/* Reduced motion: switch all of this off */
+@media (prefers-reduced-motion: reduce) {
+  .hero::after, .hero-glow, .grad-text { animation: none; }
+  .hero-visual, .hero-grid { translate: none; }
+  .btn { translate: none; }
+}
+/* Touch devices: no tilt or parallax */
+@media (hover: none) {
+  .hero-visual, .hero-grid { translate: none; }
+}

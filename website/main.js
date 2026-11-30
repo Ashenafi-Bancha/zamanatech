@@ -139,6 +139,97 @@
     });
   }
 
+  /* ---------- Premium motion layer ---------- */
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* Scroll progress bar */
+  const bar = document.createElement('div');
+  bar.className = 'scroll-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+  let barTick = false;
+  const setBar = () => {
+    barTick = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.setProperty('--progress', max > 0 ? Math.min(1, scrollY / max).toFixed(4) : 0);
+  };
+  window.addEventListener('scroll', () => { if (!barTick) { barTick = true; requestAnimationFrame(setBar); } }, { passive: true });
+  setBar();
+
+  /* Stats count up when they come into view (e.g. 10+, 8+, 7+) */
+  const counters = [...document.querySelectorAll('.hero-strip dd')]
+    .map((el) => ({ el, m: el.textContent.trim().match(/^(\d+)(\D*)$/) }))
+    .filter((c) => c.m && +c.m[1] < 1000);
+  if (counters.length && !reduceMotion && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        const finish = () => counters.forEach((c) => { c.el.textContent = c.m[1] + c.m[2]; });
+        const start = performance.now();
+        const run = (now) => {
+          const p = Math.min(1, (now - start) / 1600);
+          const eased = 1 - Math.pow(1 - p, 3);
+          counters.forEach((c) => { c.el.textContent = Math.round(+c.m[1] * eased) + c.m[2]; });
+          if (p < 1) requestAnimationFrame(run); else finish();
+        };
+        requestAnimationFrame(run);
+        setTimeout(finish, 2500); /* never leave a number half-counted */
+      });
+    }, { threshold: 0.4 });
+    io.observe(counters[0].el);
+  }
+
+  if (finePointer && !reduceMotion) {
+    /* Hero parallax: logo and grid drift gently with the mouse */
+    const hero = document.querySelector('.hero');
+    if (hero) {
+      hero.addEventListener('pointermove', (e) => {
+        const r = hero.getBoundingClientRect();
+        hero.style.setProperty('--px', (((e.clientX - r.left) / r.width) - 0.5).toFixed(3));
+        hero.style.setProperty('--py', (((e.clientY - r.top) / r.height) - 0.5).toFixed(3));
+      });
+      hero.addEventListener('pointerleave', () => { hero.style.setProperty('--px', 0); hero.style.setProperty('--py', 0); });
+    }
+
+    /* 3D tilt cards with a light that follows the cursor */
+    document.querySelectorAll('.service-card, .work-card, .benefit, .offer, .why-item, .member, .quote, .x-list li, .brand-kit-grid li, .faq-item')
+      .forEach((card) => {
+        if (card.matches('.faq-item')) return; /* keep accordions steady */
+        card.classList.add('tilt');
+        const glare = document.createElement('span');
+        glare.className = 'tilt-glare';
+        card.appendChild(glare);
+        const strength = card.matches('.work-card, .service-card, .member') ? 6 : 8;
+        card.addEventListener('pointermove', (e) => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width;
+          const y = (e.clientY - r.top) / r.height;
+          card.style.setProperty('--ry', ((x - 0.5) * strength * 2).toFixed(2) + 'deg');
+          card.style.setProperty('--rx', ((0.5 - y) * strength * 1.6).toFixed(2) + 'deg');
+          card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+          card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+          card.classList.add('is-tilting');
+        });
+        card.addEventListener('pointerleave', () => {
+          card.classList.remove('is-tilting');
+          card.style.setProperty('--rx', '0deg');
+          card.style.setProperty('--ry', '0deg');
+        });
+      });
+
+    /* Magnetic call-to-action buttons */
+    document.querySelectorAll('.btn-primary, .btn-warm').forEach((btn) => {
+      btn.addEventListener('pointermove', (e) => {
+        const r = btn.getBoundingClientRect();
+        btn.style.setProperty('--bx', ((e.clientX - r.left - r.width / 2) * 0.18).toFixed(1) + 'px');
+        btn.style.setProperty('--by', ((e.clientY - r.top - r.height / 2) * 0.3).toFixed(1) + 'px');
+      });
+      btn.addEventListener('pointerleave', () => { btn.style.setProperty('--bx', '0px'); btn.style.setProperty('--by', '0px'); });
+    });
+  }
+
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 })();
