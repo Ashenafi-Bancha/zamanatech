@@ -1428,3 +1428,16 @@ html.page-leaving main { opacity: 0; transform: translateY(-8px); transition: op
   50% { transform: rotateY(-10deg) rotateX(7deg) translateY(-10px); }
 }
 @media (prefers-reduced-motion: reduce) { .zl-stage { transform: rotateY(-24deg) rotateX(12deg); } .zl-layer { transform: translateZ(calc(var(--i) * -1.15cqw)); } }
+
+/* Slower, calmer logo animation (about 5.5s from first line to 3D) */
+.zl-outline { animation: zl-draw 1.8s .3s cubic-bezier(.65, 0, .35, 1) forwards, zl-out .8s 2s ease forwards; }
+.zl-fill { animation: zl-fade .9s 1.4s ease forwards; }
+.zl-sw-g { animation: zl-sweep 1.3s 2s cubic-bezier(.2, .9, .25, 1.15) forwards; }
+.zl-px { animation: zl-pop .7s calc(2.8s + var(--d) * .14s) cubic-bezier(.3, 1.6, .5, 1) forwards; }
+.zl-layer { animation: zl-fade .8s calc(3.6s + var(--i) * .04s) ease-out forwards; }
+.zl-stage { animation: zl-turn 1.8s 3.6s cubic-bezier(.2, .7, .2, 1) both, zl-sway 11s 5.4s ease-in-out infinite; }
+.zl-shine { animation: zl-shine 1.8s 5.4s ease-in-out forwards; }
+.zl-shadow { animation: zl-fade 1.2s 3.8s ease forwards, zl-breathe 11s 5.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .zl-stage, .zl-layer, .zl-fill, .zl-sw-g, .zl-px, .zl-shadow { animation: none; }
+}
