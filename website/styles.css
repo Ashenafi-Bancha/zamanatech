@@ -1548,3 +1548,72 @@ body::after {
 @media (hover: none) {
   .hero-visual, .hero-grid { translate: none; }
 }
+
+/* =========================================================
+   Why ZamanaTech: a flowing parade of spinning 3D Z marks
+   ========================================================= */
+.why-mark { display: none; }
+.z-flow {
+  --zs: 104px; --gap: 54px;
+  position: relative; margin-top: 44px; height: calc(var(--zs) * 1.55); overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+.zf-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.zf-track { position: absolute; inset: 0; display: flex; width: max-content; align-items: center; animation: zf-slide 26s linear infinite; }
+.z-flow:hover .zf-track { animation-play-state: paused; }
+.zf-row { display: flex; gap: var(--gap); padding-right: var(--gap); }
+@keyframes zf-slide { to { transform: translateX(-50%); } }
+
+.zf-item { width: var(--zs); aspect-ratio: 540 / 465; perspective: 600px; animation: zf-bob 4.5s ease-in-out infinite; animation-delay: calc(var(--n) * -.9s); }
+.zf-item:nth-child(even) { --zs-scale: .82; }
+.zf-item { transform: scale(var(--zs-scale, 1)); }
+@keyframes zf-bob { 0%, 100% { translate: 0 6px; } 50% { translate: 0 -10px; } }
+.zf-spin { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; animation: zf-spin 7s cubic-bezier(.45, .05, .55, .95) infinite; animation-delay: calc(var(--n) * -1.4s); }
+.zf-cyan .zf-spin { animation-duration: 8.5s; animation-direction: reverse; }
+.zf-deep .zf-spin { animation-duration: 9.5s; }
+@keyframes zf-spin { 0% { transform: rotateY(0) rotateX(8deg); } 50% { transform: rotateY(180deg) rotateX(-6deg); } 100% { transform: rotateY(360deg) rotateX(8deg); } }
+.zf-spin > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.zf-layer { transform: translateZ(calc(var(--i) * var(--zs) * -.012)); }
+.zf-swoosh { transform: translateZ(calc(var(--zs) * .09)); }
+.zf-pixels { transform: translateZ(calc(var(--zs) * .16)); }
+.zf-floor {
+  position: absolute; left: 8%; right: 8%; bottom: 4px; height: 18px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(8, 123, 250, .22), transparent);
+}
+
+/* Why cards: gentle idle 3D float, staggered, plus glowing icon dot */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .why-item:not(.is-tilting) { animation: why-float 7s ease-in-out infinite; }
+  .why-item:nth-child(2) { animation-delay: -1.75s; }
+  .why-item:nth-child(3) { animation-delay: -3.5s; }
+  .why-item:nth-child(4) { animation-delay: -5.25s; }
+}
+@keyframes why-float { 0%, 100% { translate: 0 0; rotate: x 0deg; } 50% { translate: 0 -8px; } }
+.why-item h3::before { animation: dot-glow 3s ease-in-out infinite; }
+.why-item:nth-child(2) h3::before { animation-delay: -.75s; }
+.why-item:nth-child(3) h3::before { animation-delay: -1.5s; }
+.why-item:nth-child(4) h3::before { animation-delay: -2.25s; }
+@keyframes dot-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(0, 200, 255, 0); } 50% { box-shadow: 0 0 0 6px rgba(0, 200, 255, .18); } }
+
+/* Phones and tablets: the parade sits under the text, smaller and a bit quicker */
+@media (max-width: 1080px) {
+  .z-flow { --zs: 84px; --gap: 40px; margin-top: 28px; }
+}
+@media (max-width: 640px) {
+  .z-flow { --zs: 66px; --gap: 30px; margin: 22px -16px 0; }
+  .zf-track { animation-duration: 20s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zf-track, .zf-item, .zf-spin, .why-item h3::before { animation: none; }
+  .zf-spin { transform: rotateY(-24deg) rotateX(10deg); }
+}
+/* swing instead of a full spin, so every mark always reads as a Z */
+@keyframes zf-spin {
+  0%, 100% { transform: rotateY(-55deg) rotateX(10deg); }
+  50% { transform: rotateY(55deg) rotateX(-6deg); }
+}
+.zf-spin { animation-duration: 6s; }
+.zf-cyan .zf-spin { animation-duration: 7.5s; }
+.zf-deep .zf-spin { animation-duration: 8.5s; }
