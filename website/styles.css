@@ -1617,3 +1617,91 @@ body::after {
 .zf-spin { animation-duration: 6s; }
 .zf-cyan .zf-spin { animation-duration: 7.5s; }
 .zf-deep .zf-spin { animation-duration: 8.5s; }
+
+/* =========================================================
+   Round 2: back button, fuller Z parade, smoother details
+   ========================================================= */
+
+/* Back button on inner pages */
+.back-row { margin-bottom: 18px; }
+.section-head--center .back-row, .faq-head .back-row { display: flex; }
+.section-head--center .back-row { justify-content: center; }
+.back-btn {
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 12px; border-radius: 999px;
+  font-family: var(--font-head); font-size: 14px; font-weight: 700; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); box-shadow: 0 8px 20px -14px rgba(16, 29, 58, .5);
+  transition: border-color .25s, color .25s, gap .25s, box-shadow .25s;
+}
+.back-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--ease); }
+.back-btn:hover { border-color: var(--blue); color: var(--blue); gap: 10px; box-shadow: 0 12px 26px -14px rgba(8, 123, 250, .6); }
+.back-btn:hover svg { transform: translateX(-3px); }
+.dark .back-btn { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .18); color: #fff; box-shadow: none; }
+.dark .back-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+
+/* Z parade: more marks, tighter spacing, travelling left to right */
+.z-flow { --zs: 92px; --gap: 26px; }
+.zf-track { animation: zf-slide 34s linear infinite reverse; }
+.zf-item:nth-child(3n + 2) { --zs-scale: .8; }
+.zf-item:nth-child(3n) { --zs-scale: .9; }
+.zf-item:nth-child(even) { --zs-scale: .86; }
+.zf-orange .zf-spin { animation-duration: 6.8s; }
+.zf-silver .zf-spin { animation-duration: 7.8s; animation-direction: reverse; }
+.zf-navy .zf-spin { animation-duration: 8.8s; }
+.zf-teal .zf-spin { animation-duration: 7.2s; animation-direction: reverse; }
+@media (max-width: 1080px) { .z-flow { --zs: 78px; --gap: 22px; } }
+@media (max-width: 640px) { .z-flow { --zs: 58px; --gap: 16px; } .zf-track { animation-duration: 26s; } }
+
+/* Smooth FAQ open and close (Chrome, Edge; others open instantly) */
+:root { interpolate-size: allow-keywords; }
+.faq-item::details-content { block-size: 0; overflow: hidden; opacity: 0; transition: block-size .45s var(--ease), opacity .35s ease, content-visibility .45s allow-discrete; }
+.faq-item[open]::details-content { block-size: auto; opacity: 1; }
+.faq-item summary span { transition: color .25s; }
+.faq-item summary:hover span { color: var(--blue); }
+
+/* Mobile menu: links slide in one after another */
+@media (max-width: 1100px) {
+  .nav-links > a, .nav-links .menu-contact { opacity: 0; translate: 0 10px; transition: opacity .35s ease, translate .45s var(--ease); }
+  .nav-links.is-open > a, .nav-links.is-open .menu-contact { opacity: 1; translate: 0 0; }
+  .nav-links.is-open > a:nth-child(2) { transition-delay: .04s; } .nav-links.is-open > a:nth-child(3) { transition-delay: .08s; }
+  .nav-links.is-open > a:nth-child(4) { transition-delay: .12s; } .nav-links.is-open > a:nth-child(5) { transition-delay: .16s; }
+  .nav-links.is-open > a:nth-child(6) { transition-delay: .2s; } .nav-links.is-open > a:nth-child(7) { transition-delay: .24s; }
+  .nav-links.is-open > a:nth-child(8) { transition-delay: .28s; } .nav-links.is-open .menu-contact { transition-delay: .32s; }
+}
+
+/* Approach: step numbers pulse in sequence, like a signal travelling along the line */
+.step-num::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid var(--cyan); opacity: 0; animation: step-pulse 4s ease-out infinite; }
+.step:nth-child(2) .step-num::after { animation-delay: 1s; }
+.step:nth-child(3) .step-num::after { animation-delay: 2s; }
+.step:nth-child(4) .step-num::after { animation-delay: 3s; }
+@keyframes step-pulse { 0% { opacity: .9; transform: scale(1); } 60%, 100% { opacity: 0; transform: scale(1.6); } }
+
+/* Client chips lift on hover */
+.marquee-track li { transition: transform .3s var(--ease), box-shadow .3s; }
+.marquee-track li:hover { transform: translateY(-3px) rotate(-1deg); box-shadow: 0 16px 30px -16px rgba(0, 0, 0, .7); }
+
+/* Back to top with progress ring (desktop only; phones have the bottom bar) */
+.to-top {
+  position: fixed; z-index: 46; left: max(24px, env(safe-area-inset-left, 0px)); bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  width: 52px; height: 52px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; color: #fff;
+  background: rgba(10, 19, 40, .85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .5);
+  opacity: 0; translate: 0 16px; pointer-events: none; transition: opacity .35s, translate .45s var(--ease), background .25s;
+}
+.to-top.is-visible { opacity: 1; translate: 0 0; pointer-events: auto; }
+.to-top:hover { background: var(--blue); }
+.to-top .ring { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; }
+.to-top .ring circle { fill: none; stroke-width: 2.5; stroke: rgba(255, 255, 255, .15); }
+.to-top .ring .ring-fill { stroke: var(--cyan); stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--p, 0)); stroke-linecap: round; }
+.to-top .arrow { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: translate .3s var(--ease); }
+.to-top:hover .arrow { translate: 0 -2px; }
+@media (max-width: 900px) { .to-top { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .step-num::after { animation: none; }
+  .faq-item::details-content { transition: none; }
+  .nav-links > a, .nav-links .menu-contact { transition: none; }
+}
+/* Z parade spans the full width of the section */
+.why-grid > .z-flow { grid-column: 1 / -1; margin-top: 8px; }
+.why-grid > .z-flow { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+@media (max-width: 1080px) { .why-grid > .z-flow { margin-top: 0; } }

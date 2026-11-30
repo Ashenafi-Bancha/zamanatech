@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src" / "site.html"
 WEB = ROOT / "website"
 SITE = "https://www.zamanatech.com"
-VERSION = "20261217"
+VERSION = "20261219"
 
 # ---------------------------------------------------------------------------
 # Pages
@@ -160,6 +160,9 @@ def build_page(slug, src, sections):
             # the page's main section: h2 -> h1, room for the fixed header
             block = re.sub(r'<section class="section ', '<section class="section page-first ', block, count=1)
             block = re.sub(r"<h2\b([^>]*)>(.*?)</h2>", r"<h1\1>\2</h1>", block, count=1, flags=re.S)
+            back = ('<div class="back-row"><a class="back-btn" href="/" data-back>'
+                    '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5m4-4-4 4 4 4"/></svg>Back</a></div>\n          ')
+            block = re.sub(r'(<p class="kicker)', back + r"\1", block, count=1)
         body.append(block)
     page_main = main.replace("{{SECTIONS}}", "".join(body))
 

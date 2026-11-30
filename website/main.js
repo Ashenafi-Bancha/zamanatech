@@ -230,6 +230,35 @@
     });
   }
 
+  /* Back button: return to the previous page on this site, or to the homepage */
+  document.querySelectorAll('[data-back]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      let fromHere = false;
+      try { fromHere = document.referrer && new URL(document.referrer).origin === location.origin; } catch (_) {}
+      if (fromHere && history.length > 1) { e.preventDefault(); history.back(); }
+    });
+  });
+
+  /* Back-to-top button with a progress ring (desktop) */
+  const toTop = document.createElement('button');
+  toTop.type = 'button';
+  toTop.className = 'to-top';
+  toTop.setAttribute('aria-label', t('Back to top', 'ወደ ላይ ተመለስ'));
+  toTop.innerHTML = '<svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><circle class="ring-fill" cx="24" cy="24" r="21" pathLength="1"/></svg>'
+    + '<svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4m-5 5 5-5 5 5"/></svg>';
+  document.body.appendChild(toTop);
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+  let topTick = false;
+  const setTop = () => {
+    topTick = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = max > 0 ? Math.min(1, scrollY / max) : 0;
+    toTop.style.setProperty('--p', p.toFixed(4));
+    toTop.classList.toggle('is-visible', scrollY > innerHeight * 0.8);
+  };
+  window.addEventListener('scroll', () => { if (!topTick) { topTick = true; requestAnimationFrame(setTop); } }, { passive: true });
+  setTop();
+
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 })();
