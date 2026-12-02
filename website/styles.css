@@ -1294,19 +1294,6 @@ html[lang="am"] .page-first h1 { letter-spacing: 0; line-height: 1.28; font-size
 .brand-process .brand-steps li + li { padding-top: 22px; border-top: 1px solid #F3E6DA; }
 @media (max-width: 640px) { .brand-process { padding: 24px 20px; border-radius: 20px; } }
 
-/* BrokerSodo marketplace mock */
-.v-market { width: 100%; max-width: 250px; display: grid; gap: 10px; }
-.vm-search { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 999px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14); }
-.vm-search i { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--cyan); flex: none; }
-.vm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.vm-item { display: grid; gap: 6px; padding: 6px; border-radius: 10px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .1); box-shadow: 0 16px 30px -18px rgba(0, 0, 0, .6); }
-.vm-img { height: 52px; border-radius: 6px; }
-.vm-img.a { background: linear-gradient(150deg, var(--cyan), var(--blue-600)); }
-.vm-img.b { background: var(--grad-warm); }
-.vm-img.c { background: linear-gradient(150deg, #3DDC84, #128C4A); }
-.vm-item .v-line { height: 5px; }
-.vm-item em { width: 60%; height: 7px; border-radius: 4px; background: var(--orange); }
-
 /* Work grid: three across */
 .work-grid { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 1180px) { .work-grid { grid-template-columns: repeat(3, 1fr); } }
@@ -1705,3 +1692,83 @@ body::after {
 .why-grid > .z-flow { grid-column: 1 / -1; margin-top: 8px; }
 .why-grid > .z-flow { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 @media (max-width: 1080px) { .why-grid > .z-flow { margin-top: 0; } }
+
+/* =========================================================
+   Phones: one item per row, everything visible, no side-scrolling
+   (this block comes last so it wins over earlier carousel rules)
+   ========================================================= */
+@media (max-width: 640px) {
+  /* card rows that used to swipe sideways now stack vertically */
+  [data-carousel] {
+    display: grid !important; grid-template-columns: 1fr !important; gap: 14px;
+    overflow: visible; margin-inline: 0; padding: 0; scroll-snap-type: none;
+  }
+  [data-carousel] > * { flex: none; width: auto; scroll-snap-align: none; }
+  .c-dots { display: none !important; }
+
+  /* other multi-column rows -> one per row */
+  .values-list, .offer-grid, .brand-kit-grid, .footer-grid, .vm-grid, .x-list, .field-row { grid-template-columns: 1fr !important; }
+  .values-list li { padding: 18px 0; border-left: 0 !important; padding-left: 0 !important; }
+  .footer-grid > div:last-child { grid-column: auto; }
+
+  /* hero stats: one per row, number beside its label */
+  .hero-strip { grid-template-columns: 1fr; }
+  .hero-strip > div { flex-direction: row-reverse; justify-content: space-between; align-items: center; padding: 14px 18px; }
+  .hero-strip > div + div { border-left: 0; border-top: 1px solid var(--d-line); }
+  .hero-strip dd { font-size: 26px; }
+  .hero-strip dt { font-size: 14px; }
+
+  /* offerings: icon beside text, full width */
+  .offer { flex-direction: row; align-items: flex-start; gap: 14px; padding: 16px; }
+  .offer h4 { font-size: 16px; }
+  .offer p { font-size: 14px; }
+
+  /* clients: a tidy list of every logo instead of a moving strip */
+  .marquee { flex-direction: column; mask-image: none; -webkit-mask-image: none; padding: 0 16px; }
+  .marquee-track { animation: none; flex-direction: column; gap: 10px; padding: 0; width: 100%; }
+  .marquee-track[aria-hidden="true"] { display: none; }
+  .marquee-track li { width: 100%; padding: 8px 16px 8px 8px; font-size: 15px; }
+  .marquee-track img, .c-mono { width: 40px; height: 40px; }
+
+  /* readable small labels */
+  .kicker { font-size: 13px; }
+  .tag, .vm-label, .eyebrow, .clients-label { font-size: 12.5px; }
+  .compare thead th { font-size: 12px; }
+  html[lang="am"] .kicker, html[lang="am"] .tag, html[lang="am"] .vm-label,
+  html[lang="am"] .eyebrow, html[lang="am"] .clients-label, html[lang="am"] .compare thead th { font-size: 13.5px; }
+
+  /* comfortable tap targets */
+  .contact-info a { display: inline-flex; align-items: center; min-height: 44px; }
+  .w-link { min-height: 44px; }
+  .faq-item summary { min-height: 56px; }
+
+  /* consistent rhythm */
+  .section { padding: 56px 0; }
+  .section-head { margin-bottom: 28px; }
+  .service-card, .benefit, .why-item, .member, .quote, .work-card .w-copy { padding-left: 20px; padding-right: 20px; }
+  .work-card .w-visual { aspect-ratio: 16 / 10; }
+  .vm-card { padding: 24px 20px; }
+  .brand-process { padding: 22px 18px; }
+  .web-compare { padding: 24px 16px; }
+  .compare th, .compare td { padding: 11px 6px; }
+  .z-flow { margin-top: 16px; }
+}
+
+/* very small phones (320px) */
+@media (max-width: 360px) {
+  .container { padding: 0 14px; }
+  .hero h1 { font-size: 36px; }
+  html[lang="am"] .hero h1 { font-size: 31px; }
+  h2 { font-size: 26px; }
+  html[lang="am"] h2 { font-size: 24px; }
+  .page-first h1 { font-size: 28px; }
+  html[lang="am"] .page-first h1 { font-size: 25px; }
+  .lang-switch { min-width: 60px; padding: 0 8px; }
+  .brand-logo { height: 28px; }
+  .mobile-bar a { font-size: 13px; }
+}
+
+/* tablets: keep two per row where cards are wide enough */
+@media (min-width: 641px) and (max-width: 900px) {
+  .service-grid, .benefit-grid, .why-list, .quote-grid, .team-grid { grid-template-columns: repeat(2, 1fr); }
+}
