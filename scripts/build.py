@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src" / "site.html"
 WEB = ROOT / "website"
 SITE = "https://www.zamanatech.com"
-VERSION = "20261220"
+VERSION = "20261221"
 
 # ---------------------------------------------------------------------------
 # Pages
@@ -30,7 +30,7 @@ VERSION = "20261220"
 # slug: (nav label, <title>, meta description, sections)
 PAGES = {
     "": ("Home", "ZamanaTech — Innovating Beyond Tomorrow",
-         "Zamana Technologies PLC is a technology and innovation company in Wolaita Sodo, Ethiopia, building software, AI, cloud and secure digital solutions.",
+         "Zamana Technologies is a technology and innovation company in Wolaita Sodo, Ethiopia, building software, AI, cloud and secure digital solutions.",
          # every page's sections, in the same order as the header menu
          ["Hero", "Clients",
           "About", "Expertise", "Why ZamanaTech",            # About
@@ -38,7 +38,7 @@ PAGES = {
           "Work / Portfolio", "Testimonials",                 # Work
           "Team", "Approach", "FAQ", "Contact"]),
     "about": ("About", "About Us | ZamanaTech",
-              "Learn about Zamana Technologies PLC, a technology and innovation company in Wolaita Sodo, Ethiopia: our vision, mission, values and expertise.",
+              "Learn about Zamana Technologies, a technology and innovation company in Wolaita Sodo, Ethiopia: our vision, mission, values and expertise.",
               ["About", "Expertise", "Why ZamanaTech"]),
     "services": ("Services", "Services: Websites, Mobile Apps, ERP & AI | ZamanaTech",
                  "Websites, Android and iOS apps, ERP and business management systems, Telegram bots, AI, cloud, cybersecurity and digital support for businesses in Ethiopia.",
@@ -71,7 +71,7 @@ LINKS = {
 }
 NAV = ["", "about", "services", "work", "team", "approach", "faq"]
 JSONLD = ('<script type="application/ld+json">' + json.dumps({
-    "@context": "https://schema.org", "@type": "Organization", "name": "Zamana Technologies PLC",
+    "@context": "https://schema.org", "@type": "Organization", "name": "Zamana Technologies",
     "alternateName": "ZamanaTech", "url": SITE + "/", "logo": SITE + "/assets/android-chrome-512x512.png",
     "email": "zamanatechnologies@gmail.com", "telephone": "+251949685555",
     "address": {"@type": "PostalAddress", "addressLocality": "Wolaita Sodo", "addressCountry": "ET"},
@@ -88,7 +88,7 @@ KEEP = {
     "Lidya Cultura", "Bushaashe Garuwa", "Damarios", "Bushaashe Garuwa Lodge", "Denver Black Limo LLC",
     "Marota Film & Software College", "Ashenafi Bancha", "Elsae Arba", "Mebratu Cheka",
     "AB", "EA", "MC", "M", "E", "D", "QR", "Aa", "Manrope", "Inter", "bushaashegaruwa.com", "BrokerSodo", "brokersodo.com", "Lidya Cultural Food", "Lidya Cultural Food Zone & Catering", "Dallas Café & Booth", "denverblacklimo.llc", "marota.tech", "ethiofund.com", "addislimo.com", "lidyaculturalfood.com", "@zamanatech", "@zamanatechnology",
-    "www.zamanatech.com", "zamanatechnologies@gmail.com", "Zamana Technologies PLC",
+    "www.zamanatech.com", "zamanatechnologies@gmail.com", "Zamana Technologies",
     "English", "አማርኛ",
 }
 WA_TEXT = {
