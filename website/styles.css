@@ -1790,3 +1790,8 @@ body::after {
   .all-projects { margin-top: 48px; }
   .work-grid--all { margin-top: 20px; }
 }
+
+/* Testimonials: two side by side on wider screens */
+.quote-grid { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 1080px) { .quote-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 900px) { .quote-grid { grid-template-columns: 1fr; } }

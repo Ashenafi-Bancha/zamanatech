@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src" / "site.html"
 WEB = ROOT / "website"
 SITE = "https://www.zamanatech.com"
-VERSION = "20261223"
+VERSION = "20261225"
 
 # ---------------------------------------------------------------------------
 # Pages
@@ -35,7 +35,7 @@ PAGES = {
          ["Hero", "Clients",
           "About", "Expertise", "Why ZamanaTech",            # About
           "Services", "Why a website", "Branding",            # Services
-          "Work / Portfolio", "Testimonials",                 # Work
+          "Work / Portfolio",                                 # Projects
           "Team", "Approach", "FAQ", "Contact"]),
     "about": ("About", "About Us | ZamanaTech",
               "Learn about Zamana Technologies, a technology and innovation company in Wolaita Sodo, Ethiopia: our vision, mission, values and expertise.",
@@ -48,7 +48,7 @@ PAGES = {
                  ["Branding"]),
     "projects": ("Projects", "Our Projects | ZamanaTech",
              "Selected and recent projects by ZamanaTech: websites and platforms for transport, hospitality, education and culture in Ethiopia and abroad.",
-             ["Work / Portfolio", "Testimonials"]),
+             ["Work / Portfolio"]),
     "team": ("Team", "Our Team | ZamanaTech",
              "Meet the engineers behind ZamanaTech, former Wolaita Liqa School students now building software, ERP and AI solutions.",
              ["Team"]),
