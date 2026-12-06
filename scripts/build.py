@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src" / "site.html"
 WEB = ROOT / "website"
 SITE = "https://www.zamanatech.com"
-VERSION = "20261221"
+VERSION = "20261222"
 
 # ---------------------------------------------------------------------------
 # Pages
@@ -46,8 +46,8 @@ PAGES = {
     "branding": ("Branding & design", "Branding & Logo Design | ZamanaTech",
                  "Tell us your idea and we turn it into a brand: logo design, colors, business cards, stamps, social media kits, signage and brand guidelines.",
                  ["Branding"]),
-    "work": ("Work", "Our Work & Portfolio | ZamanaTech",
-             "See ZamanaMenu and the websites, apps and platforms ZamanaTech has built for clients in hospitality, fintech, education, transport and culture.",
+    "projects": ("Projects", "Our Projects | ZamanaTech",
+             "Selected and recent projects by ZamanaTech: websites and platforms for transport, hospitality, education and culture in Ethiopia and abroad.",
              ["Work / Portfolio", "Testimonials"]),
     "team": ("Team", "Our Team | ZamanaTech",
              "Meet the engineers behind ZamanaTech, former Wolaita Liqa School students now building software, ERP and AI solutions.",
@@ -65,11 +65,11 @@ PAGES = {
 
 # Old one-page anchors -> new page URLs (anchors that still exist on a page keep their hash)
 LINKS = {
-    "#top": "/", "#home": "/", "#about": "/about", "#services": "/services", "#work": "/work",
+    "#top": "/", "#home": "/", "#about": "/about", "#services": "/services", "#work": "/projects", "#projects": "/projects",
     "#team": "/team", "#approach": "/approach", "#faq": "/faq", "#contact": "/contact",
     "#branding": "/branding", "#why-website": "/services#why-website", "#expertise": "/about#expertise",
 }
-NAV = ["", "about", "services", "work", "team", "approach", "faq"]
+NAV = ["", "about", "services", "projects", "team", "approach", "faq"]
 JSONLD = ('<script type="application/ld+json">' + json.dumps({
     "@context": "https://schema.org", "@type": "Organization", "name": "Zamana Technologies",
     "alternateName": "ZamanaTech", "url": SITE + "/", "logo": SITE + "/assets/android-chrome-512x512.png",

@@ -1772,3 +1772,21 @@ body::after {
 @media (min-width: 641px) and (max-width: 900px) {
   .service-grid, .benefit-grid, .why-list, .quote-grid, .team-grid { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* =========================================================
+   Projects: selected (3 across) + all projects (4 across)
+   ========================================================= */
+.work-grid--selected { grid-template-columns: repeat(3, 1fr); }
+.all-projects { margin-top: 72px; }
+.all-projects-title { font-size: clamp(24px, 2.6vw, 30px); font-weight: 800; display: flex; align-items: center; gap: 14px; }
+.all-projects-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.work-grid--all { margin-top: 28px; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.work-grid--all .w-copy { padding: 20px 20px 22px; }
+.work-grid--all .w-copy h3 { font-size: 18px; }
+.work-grid--all .w-copy > p { font-size: 14px; }
+@media (max-width: 1180px) { .work-grid--all { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 900px) { .work-grid--selected { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) {
+  .all-projects { margin-top: 48px; }
+  .work-grid--all { margin-top: 20px; }
+}

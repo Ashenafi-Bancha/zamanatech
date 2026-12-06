@@ -3,7 +3,7 @@
   const t = (en, am) => (isAm ? am : en);
 
   /* Old one-page links (e.g. zamanatech.com/#contact) now live on their own pages */
-  const moved = { about: '/about', services: '/services', work: '/work', team: '/team', approach: '/approach',
+  const moved = { about: '/about', services: '/services', work: '/projects', projects: '/projects', team: '/team', approach: '/approach',
     faq: '/faq', contact: '/contact', branding: '/branding', expertise: '/about#expertise' };
   const target = moved[location.hash.slice(1)];
   if (target && /^\/(am\/?)?(index(\.html)?)?$/.test(location.pathname)) {
