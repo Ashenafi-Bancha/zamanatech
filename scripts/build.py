@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src" / "site.html"
 WEB = ROOT / "website"
 SITE = "https://www.zamanatech.com"
-VERSION = "20261228"
+VERSION = "20261229"
 
 # ---------------------------------------------------------------------------
 # Pages
@@ -40,8 +40,8 @@ PAGES = {
     "about": ("About", "About Us | ZamanaTech",
               "Learn about Zamana Technologies, a technology and innovation company in Wolaita Sodo, Ethiopia: our vision, mission, values and expertise.",
               ["About", "Expertise", "Why ZamanaTech"]),
-    "services": ("Services", "Services: Web, Business Systems, Mobile, Cloud & AI | ZamanaTech",
-                 "Full-stack web development, business management systems (ERP, CRM, inventory, HR, hotel and restaurant), Flutter mobile apps, cloud, DevOps and AI integration.",
+    "services": ("Services", "Services: Web, Business Systems, Mobile Apps & Branding | ZamanaTech",
+                 "Premium, secure websites and web apps, business management and booking systems, Android and iOS apps published to Google Play and the App Store, cloud, AI integration, branding and logo design.",
                  ["Services", "Why a website"]),
     "branding": ("Branding & design", "Branding & Logo Design | ZamanaTech",
                  "Tell us your idea and we turn it into a brand: logo design, colors, business cards, stamps, social media kits, signage and brand guidelines.",

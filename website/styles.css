@@ -1825,3 +1825,12 @@ body::after {
 }
 .service-card.core-service ul.cs-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .service-card.core-service .cs-tags li { padding: 7px 12px; color: var(--ink); }
+
+/* Six core services: even 3 x 2 grid, description above the tags */
+.service-grid > .core-service, .service-grid > .core-service:nth-child(4), .service-grid > .core-service:nth-child(5) { grid-column: span 2; }
+.core-service .cs-desc { margin-top: 10px; font-size: 15px; color: var(--ink-2); line-height: 1.6; }
+.core-service:nth-child(6) .s-icon { background: rgba(255, 138, 36, .12); color: #E46F0A; }
+.core-service:nth-child(6) .cs-num { background: linear-gradient(135deg, rgba(255, 138, 36, .3), rgba(255, 194, 58, .08)); -webkit-background-clip: text; background-clip: text; }
+@media (max-width: 1080px) {
+  .service-grid > .core-service, .service-grid > .core-service:nth-child(4), .service-grid > .core-service:nth-child(5) { grid-column: auto; }
+}
