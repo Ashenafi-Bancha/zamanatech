@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src" / "site.html"
 WEB = ROOT / "website"
 SITE = "https://www.zamanatech.com"
-VERSION = "20261225"
+VERSION = "20261228"
 
 # ---------------------------------------------------------------------------
 # Pages
@@ -30,7 +30,7 @@ VERSION = "20261225"
 # slug: (nav label, <title>, meta description, sections)
 PAGES = {
     "": ("Home", "ZamanaTech — Innovating Beyond Tomorrow",
-         "Zamana Technologies is a technology and innovation company in Wolaita Sodo, Ethiopia, building software, AI, cloud and secure digital solutions.",
+         "ZamanaTech is a software development and digital solutions agency in Wolaita Sodo, Ethiopia. We build modern web applications, business management systems and digital products that help businesses grow.",
          # every page's sections, in the same order as the header menu
          ["Hero", "Clients",
           "About", "Expertise", "Why ZamanaTech",            # About
@@ -40,8 +40,8 @@ PAGES = {
     "about": ("About", "About Us | ZamanaTech",
               "Learn about Zamana Technologies, a technology and innovation company in Wolaita Sodo, Ethiopia: our vision, mission, values and expertise.",
               ["About", "Expertise", "Why ZamanaTech"]),
-    "services": ("Services", "Services: Websites, Mobile Apps, ERP & AI | ZamanaTech",
-                 "Websites, Android and iOS apps, ERP and business management systems, Telegram bots, AI, cloud, cybersecurity and digital support for businesses in Ethiopia.",
+    "services": ("Services", "Services: Web, Business Systems, Mobile, Cloud & AI | ZamanaTech",
+                 "Full-stack web development, business management systems (ERP, CRM, inventory, HR, hotel and restaurant), Flutter mobile apps, cloud, DevOps and AI integration.",
                  ["Services", "Why a website"]),
     "branding": ("Branding & design", "Branding & Logo Design | ZamanaTech",
                  "Tell us your idea and we turn it into a brand: logo design, colors, business cards, stamps, social media kits, signage and brand guidelines.",
@@ -89,7 +89,7 @@ KEEP = {
     "Marota Film & Software College", "Ashenafi Bancha", "Elsae Arba", "Mebratu Cheka",
     "AB", "EA", "MC", "M", "E", "D", "QR", "Aa", "Manrope", "Inter", "bushaashegaruwa.com", "BrokerSodo", "brokersodo.com", "Lidya Cultural Food", "Lidya Cultural Food Zone & Catering", "Dallas Café & Booth", "denverblacklimo.llc", "marota.tech", "ethiofund.com", "addislimo.com", "lidyaculturalfood.com", "@zamanatech", "@zamanatechnology",
     "www.zamanatech.com", "zamanatechnologies@gmail.com", "Zamana Technologies",
-    "English", "አማርኛ",
+    "English", "አማርኛ", "React", "Next.js", "TypeScript", "Node.js", "ASP.NET Core", "PostgreSQL", "ERP", "CRM", "Flutter", "Dart", "Docker", "CI/CD",
 }
 WA_TEXT = {
     "Hello ZamanaTech, I'd like to talk about a project.": "ሰላም ZamanaTech፣ ስለ አንድ ፕሮጀክት መነጋገር እፈልጋለሁ።",

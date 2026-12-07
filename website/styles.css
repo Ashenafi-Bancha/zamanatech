@@ -1795,3 +1795,33 @@ body::after {
 .quote-grid { grid-template-columns: repeat(2, 1fr); }
 @media (max-width: 1080px) { .quote-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 900px) { .quote-grid { grid-template-columns: 1fr; } }
+
+/* =========================================================
+   Five core services: numbered cards with technology chips
+   ========================================================= */
+.service-grid { grid-template-columns: repeat(6, 1fr); }
+.service-grid > .core-service { grid-column: span 2; }
+.service-grid > .core-service:nth-child(4), .service-grid > .core-service:nth-child(5) { grid-column: span 3; }
+.cs-top { display: flex; align-items: center; justify-content: space-between; }
+.cs-num { font-family: var(--font-head); font-size: 44px; font-weight: 800; line-height: 1; letter-spacing: -.04em;
+  background: linear-gradient(135deg, rgba(8, 123, 250, .22), rgba(0, 200, 255, .06)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.core-service h3 { margin-top: 22px; font-size: 21px; }
+.cs-tags { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+.cs-tags li { padding: 7px 12px; border-radius: 999px; font-size: 13.5px; font-weight: 500; color: var(--ink); line-height: 1.3;
+  background: var(--surface-2); border: 1px solid var(--line); transition: border-color .25s, color .25s, background .25s; }
+.core-service:hover .cs-tags li { border-color: rgba(8, 123, 250, .28); }
+.cs-tags li::before { display: none; }
+.core-service .cs-tags li { padding-left: 12px; }
+@media (max-width: 1080px) {
+  .service-grid { grid-template-columns: repeat(2, 1fr); }
+  .service-grid > .core-service, .service-grid > .core-service:nth-child(4) { grid-column: auto; }
+  .service-grid > .core-service:nth-child(5) { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .service-grid > .core-service:nth-child(5) { grid-column: auto; }
+  .cs-num { font-size: 36px; }
+  .core-service h3 { font-size: 19px; }
+  .cs-tags li { font-size: 13.5px; }
+}
+.service-card.core-service ul.cs-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.service-card.core-service .cs-tags li { padding: 7px 12px; color: var(--ink); }
