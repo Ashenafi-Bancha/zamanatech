@@ -22,44 +22,44 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src" / "site.html"
 WEB = ROOT / "website"
 SITE = "https://www.zamanatech.com"
-VERSION = "20261229"
+VERSION = "20261230"
 
 # ---------------------------------------------------------------------------
 # Pages
 # ---------------------------------------------------------------------------
 # slug: (nav label, <title>, meta description, sections)
 PAGES = {
-    "": ("Home", "ZamanaTech — Innovating Beyond Tomorrow",
-         "ZamanaTech is a software development and digital solutions agency in Wolaita Sodo, Ethiopia. We build modern web applications, business management systems and digital products that help businesses grow.",
+    "": ("Home", "ZamanaTech | Software Development Company in Ethiopia",
+         "Software development and digital solutions agency in Wolaita Sodo, Ethiopia: websites, Android & iOS apps, ERP and business systems, SaaS and AI for clients worldwide.",
          # every page's sections, in the same order as the header menu
          ["Hero", "Clients",
           "About", "Expertise", "Why ZamanaTech",            # About
           "Services", "Why a website", "Branding",            # Services
           "Work / Portfolio",                                 # Projects
           "Team", "Approach", "FAQ", "Contact"]),
-    "about": ("About", "About Us | ZamanaTech",
-              "Learn about Zamana Technologies, a technology and innovation company in Wolaita Sodo, Ethiopia: our vision, mission, values and expertise.",
+    "about": ("About", "About ZamanaTech | Technology Company in Wolaita Sodo, Ethiopia",
+              "ZamanaTech (Zamana Technologies) is a software and technology company in Wolaita Sodo, South Ethiopia, helping businesses go digital with modern web, mobile and AI solutions.",
               ["About", "Expertise", "Why ZamanaTech"]),
-    "services": ("Services", "Services: Web, Business Systems, Mobile Apps & Branding | ZamanaTech",
-                 "Premium, secure websites and web apps, business management and booking systems, Android and iOS apps published to Google Play and the App Store, cloud, AI integration, branding and logo design.",
+    "services": ("Services", "Web, App & Software Development Services in Ethiopia | ZamanaTech",
+                 "Website and web app development, Android & iOS apps, ERP, CRM, booking and business management systems, SaaS, cloud, AI integration and branding in Ethiopia.",
                  ["Services", "Why a website"]),
-    "branding": ("Branding & design", "Branding & Logo Design | ZamanaTech",
-                 "Tell us your idea and we turn it into a brand: logo design, colors, business cards, stamps, social media kits, signage and brand guidelines.",
+    "branding": ("Branding & design", "Logo Design & Branding in Ethiopia | ZamanaTech",
+                 "Logo design and brand identity for businesses in Wolaita Sodo and across Ethiopia: logos, colors, business cards, stamps, social media kits and brand guidelines.",
                  ["Branding"]),
-    "projects": ("Projects", "Our Projects | ZamanaTech",
-             "Selected and recent projects by ZamanaTech: websites and platforms for transport, hospitality, education and culture in Ethiopia and abroad.",
+    "projects": ("Projects", "Projects & Portfolio | ZamanaTech Ethiopia",
+             "Websites and platforms built by ZamanaTech for clients in Ethiopia and abroad, including Denver Black Limo, Addis Limo, Lidya Cultural Food and BrokerSodo.",
              ["Work / Portfolio"]),
-    "team": ("Team", "Our Team | ZamanaTech",
-             "Meet the engineers behind ZamanaTech, former Wolaita Liqa School students now building software, ERP and AI solutions.",
+    "team": ("Team", "Our Team | Software Engineers at ZamanaTech, Ethiopia",
+             "Meet the software engineers behind ZamanaTech in Wolaita Sodo, Ethiopia: full-stack, ERP and AI/ML engineers and former Wolaita Liqa School students.",
              ["Team"]),
-    "approach": ("Approach", "How We Work | ZamanaTech",
-                 "Our four-step approach: discover, strategize, build and evolve, keeping you involved from the first conversation to continuous improvement.",
+    "approach": ("Approach", "How We Build Software | ZamanaTech",
+                 "How ZamanaTech delivers websites, apps and business systems: discover, strategize, build and evolve, with you involved from the first conversation to launch.",
                  ["Approach"]),
-    "faq": ("FAQ", "Frequently Asked Questions | ZamanaTech",
-            "Answers about ZamanaTech services, ZamanaMenu, website benefits, pricing, timelines, support after launch and how to get started.",
+    "faq": ("FAQ", "FAQ: Websites, Apps & Software in Ethiopia | ZamanaTech",
+            "Answers about website, app and software development in Ethiopia: services, pricing, timelines, SaaS, Android and iOS apps, support after launch and getting started.",
             ["FAQ"]),
-    "contact": ("Contact", "Contact Us | ZamanaTech",
-                "Contact ZamanaTech in Wolaita Sodo, Ethiopia. Call or WhatsApp +251 949 685 555 or email zamanatechnologies@gmail.com. We reply within 24 hours.",
+    "contact": ("Contact", "Contact ZamanaTech | Software Company in Wolaita Sodo, Ethiopia",
+                "Contact ZamanaTech in Wolaita Sodo, Ethiopia for websites, apps and software. Call or WhatsApp +251 949 685 555 or email zamanatechnologies@gmail.com.",
                 ["Contact"]),
 }
 
@@ -70,15 +70,73 @@ LINKS = {
     "#branding": "/branding", "#why-website": "/services#why-website", "#expertise": "/about#expertise",
 }
 NAV = ["", "about", "services", "projects", "team", "approach", "faq"]
-JSONLD = ('<script type="application/ld+json">' + json.dumps({
-    "@context": "https://schema.org", "@type": "Organization", "name": "Zamana Technologies",
-    "alternateName": "ZamanaTech", "url": SITE + "/", "logo": SITE + "/assets/android-chrome-512x512.png",
-    "email": "zamanatechnologies@gmail.com", "telephone": "+251949685555",
-    "address": {"@type": "PostalAddress", "addressLocality": "Wolaita Sodo", "addressCountry": "ET"},
+ORG_ID = SITE + "/#organization"
+SERVICES_SCHEMA = [
+    ("Website & web application development", "Fast, modern, secure and premium websites and web applications that help businesses grow."),
+    ("Business management systems", "ERP, CRM, inventory, HR, booking, hotel and restaurant management systems."),
+    ("Mobile app development", "Android and iOS apps, published on Google Play and the App Store."),
+    ("SaaS and custom software development", "Subscription platforms and custom software built from idea to launch."),
+    ("Cloud, DevOps & deployment", "Hosting, automated deployment, database management and maintenance."),
+    ("AI integration", "AI-powered business features, LLM integrations, automation and intelligent workflows."),
+    ("Branding & logo design", "Logo design, brand identity, business cards, social media kits and brand guidelines."),
+    ("Telegram bots & mini apps", "Automated ordering, support and notifications inside Telegram."),
+]
+ORGANIZATION = {
+    "@type": ["Organization", "ProfessionalService"], "@id": ORG_ID,
+    "name": "Zamana Technologies", "alternateName": ["ZamanaTech", "Zamana Tech"],
+    "description": "Software development and digital solutions agency in Wolaita Sodo, Ethiopia, building websites, mobile apps, business management systems, SaaS and AI solutions.",
+    "slogan": "Innovating Beyond Tomorrow", "foundingDate": "2026",
+    "url": SITE + "/", "logo": SITE + "/assets/android-chrome-512x512.png", "image": SITE + "/assets/og-image.png",
+    "email": "zamanatechnologies@gmail.com", "telephone": "+251949685555", "priceRange": "$$",
+    "address": {"@type": "PostalAddress", "addressLocality": "Wolaita Sodo", "addressRegion": "South Ethiopia Region",
+                "addressCountry": "ET"},
+    "geo": {"@type": "GeoCoordinates", "latitude": 6.8556, "longitude": 37.7611},
+    "areaServed": [{"@type": "City", "name": "Wolaita Sodo"}, {"@type": "AdministrativeArea", "name": "Wolaita Zone"},
+                   {"@type": "AdministrativeArea", "name": "South Ethiopia Region"}, {"@type": "Country", "name": "Ethiopia"},
+                   {"@type": "Place", "name": "Worldwide"}],
+    "knowsAbout": ["Software development", "Web development", "Web application development", "Mobile app development",
+                   "Android app development", "iOS app development", "ERP systems", "CRM systems", "Business management systems",
+                   "Booking systems", "Hotel management systems", "Restaurant management systems", "School management systems",
+                   "SaaS development", "Artificial intelligence", "AI integration", "Machine learning", "Automation",
+                   "Cloud computing", "DevOps", "UI/UX design", "Logo design", "Branding", "Digital transformation",
+                   "Telegram bots", "Digital Ethiopia 2030"],
+    "contactPoint": {"@type": "ContactPoint", "telephone": "+251949685555", "email": "zamanatechnologies@gmail.com",
+                     "contactType": "sales", "areaServed": ["ET", "Worldwide"], "availableLanguage": ["English", "Amharic"]},
+    "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Software and digital services", "itemListElement": [
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": n, "description": d}} for n, d in SERVICES_SCHEMA]},
     "sameAs": ["https://www.linkedin.com/company/zamanatech", "https://www.facebook.com/zamanatech",
-               "https://www.instagram.com/zamanatech", "https://t.me/zamanatech", "https://www.tiktok.com/@zamanatechnology", "https://x.com/zamanatech",
-               "https://github.com/zamanatech"],
-}, ensure_ascii=False) + "</script>")
+               "https://www.instagram.com/zamanatech", "https://t.me/zamanatech", "https://www.tiktok.com/@zamanatechnology",
+               "https://x.com/zamanatech", "https://github.com/zamanatech"],
+}
+
+
+def ld(data):
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>"
+
+
+def page_jsonld(slug, am, page):
+    """Structured data for one built page (English or Amharic)."""
+    lang = "am" if am else "en"
+    graph = []
+    if slug in ("", "about", "contact"):
+        graph.append(ORGANIZATION)
+    if slug == "":
+        graph.append({"@type": "WebSite", "@id": SITE + "/#website", "url": url("", am), "name": "ZamanaTech",
+                      "alternateName": "Zamana Technologies", "inLanguage": ["en", "am"], "publisher": {"@id": ORG_ID}})
+    if slug == "services":
+        graph.append({"@type": "ItemList", "name": "ZamanaTech services", "itemListElement": [
+            {"@type": "ListItem", "position": i, "item": {"@type": "Service", "name": n, "description": d,
+                                                         "provider": {"@id": ORG_ID}, "areaServed": ["Ethiopia", "Worldwide"]}}
+            for i, (n, d) in enumerate(SERVICES_SCHEMA, 1)]})
+    if slug == "faq":
+        qa = re.findall(r'<summary><span>(.*?)</span>.*?</summary>\s*<p>(.*?)</p>', page, re.S)
+        graph.append({"@type": "FAQPage", "inLanguage": lang, "mainEntity": [
+            {"@type": "Question", "name": html.unescape(re.sub(r"<[^>]+>", "", q)),
+             "acceptedAnswer": {"@type": "Answer", "text": html.unescape(re.sub(r"<[^>]+>", "", a))}} for q, a in qa]})
+    if slug == "contact":
+        graph.append({"@type": "ContactPage", "url": url(slug, am), "inLanguage": lang, "about": {"@id": ORG_ID}})
+    return ld({"@context": "https://schema.org", "@graph": graph}) if graph else ""
+
 
 # ---------------------------------------------------------------------------
 # Translation
@@ -89,7 +147,7 @@ KEEP = {
     "Marota Film & Software College", "Ashenafi Bancha", "Elsae Arba", "Mebratu Cheka",
     "AB", "EA", "MC", "M", "E", "D", "QR", "Aa", "Manrope", "Inter", "bushaashegaruwa.com", "BrokerSodo", "brokersodo.com", "Lidya Cultural Food", "Lidya Cultural Food Zone & Catering", "Dallas Café & Booth", "denverblacklimo.llc", "marota.tech", "ethiofund.com", "addislimo.com", "lidyaculturalfood.com", "@zamanatech", "@zamanatechnology",
     "www.zamanatech.com", "zamanatechnologies@gmail.com", "Zamana Technologies",
-    "English", "አማርኛ", "React", "Next.js", "TypeScript", "Node.js", "ASP.NET Core", "PostgreSQL", "ERP", "CRM", "Flutter", "Dart", "Docker", "CI/CD",
+    "{{JSONLD}}", "English", "አማርኛ", "React", "Next.js", "TypeScript", "Node.js", "ASP.NET Core", "PostgreSQL", "ERP", "CRM", "Flutter", "Dart", "Docker", "CI/CD",
 }
 WA_TEXT = {
     "Hello ZamanaTech, I'd like to talk about a project.": "ሰላም ZamanaTech፣ ስለ አንድ ፕሮጀክት መነጋገር እፈልጋለሁ።",
@@ -97,7 +155,7 @@ WA_TEXT = {
 }
 TOKEN = re.compile(r"(<!--.*?-->|<script\b.*?</script>|<style\b.*?</style>|<svg\b.*?</svg>|<[^>]+>)", re.S | re.I)
 ATTR = re.compile(r'\b(aria-label|alt|title|placeholder)="([^"]*)"')
-META = re.compile(r'(<meta\s+(?:name="description"|property="og:(?:title|description)")\s+content=")([^"]*)(")')
+META = re.compile(r'(<meta\s+(?:name="(?:description|twitter:title|twitter:description)"|property="og:(?:title|description)")\s+content=")([^"]*)(")')
 
 TR = json.loads((ROOT / "i18n" / "am.json").read_text(encoding="utf-8"))
 missing = []
@@ -117,6 +175,7 @@ def tr_text(raw):
 
 def to_amharic(page):
     page = META.sub(lambda m: m[1] + tr_text(m[2]) + m[3], page)
+    page = re.sub(r'(<meta property="og:image:alt" content=")([^"]*)', lambda m: m[1] + tr_text(m[2]), page, count=1)
     parts = TOKEN.split(page)
     in_card = False
     for i, part in enumerate(parts):
@@ -133,6 +192,8 @@ def to_amharic(page):
     for en, am in WA_TEXT.items():
         page = page.replace("text=" + quote(en, safe=""), "text=" + quote(am, safe=""))
     page = page.replace('<html lang="en">', '<html lang="am">', 1)
+    page = page.replace('<meta property="og:locale" content="en_US">', '<meta property="og:locale" content="am_ET">', 1)
+    page = page.replace('<meta property="og:locale:alternate" content="am_ET">', '<meta property="og:locale:alternate" content="en_US">', 1)
     page = page.replace("family=Inter:", "family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&family=Inter:", 1)
     # internal page links -> Amharic pages
     page = re.sub(r'href="/(?=[a-z#"])', 'href="/am/', page)
@@ -179,12 +240,12 @@ def build_page(slug, src, sections):
 
     # SEO head
     page = re.sub(r"<title>.*?</title>", f"<title>{html.escape(title)}</title>", page, count=1)
-    page = re.sub(r'(<meta name="description" content=")[^"]*', r"\g<1>" + desc.replace("\\", ""), page, count=1)
-    page = re.sub(r'(<meta property="og:title" content=")[^"]*', r"\g<1>" + title, page, count=1)
-    page = re.sub(r'(<meta property="og:description" content=")[^"]*', r"\g<1>" + desc, page, count=1)
+    t_attr, d_attr = html.escape(title, quote=True), html.escape(desc, quote=True)
+    for prop, val in (('name="description"', d_attr), ('property="og:title"', t_attr), ('property="og:description"', d_attr),
+                      ('name="twitter:title"', t_attr), ('name="twitter:description"', d_attr)):
+        page = re.sub(r'(<meta ' + prop + r' content=")[^"]*', lambda m, v=val: m.group(1) + v, page, count=1)
     page = page.replace("{{CANONICAL}}", url(slug)).replace("{{EN_URL}}", url(slug)).replace("{{AM_URL}}", url(slug, True))
     page = page.replace("{{LANG_HREF}}", "/am" + ("/" + slug if slug else ""))
-    page = page.replace("{{JSONLD}}", JSONLD if not slug else "")
     return page
 
 
@@ -234,6 +295,8 @@ def main():
         am = am.replace('<a class="lang-switch" href="/am/am', '<a class="lang-switch" href="/am')
         am = re.sub(r'<a class="lang-switch" href="[^"]*" hreflang="am" lang="am" aria-label="[^"]*">አማርኛ</a>',
                     f'<a class="lang-switch" href="/{slug}" hreflang="en" lang="en" aria-label="Switch to English">English</a>', am)
+        en = en.replace("{{JSONLD}}", page_jsonld(slug, False, en), 1)
+        am = am.replace("{{JSONLD}}", page_jsonld(slug, True, am), 1)
         if slug:  # breadcrumb for Google only, not shown on the page
             en = en.replace("</head>", crumbs_jsonld(slug, False) + "\n</head>", 1)
             am = am.replace("</head>", crumbs_jsonld(slug, True) + "\n</head>", 1)
@@ -241,6 +304,24 @@ def main():
         (WEB / name).write_text(en, encoding="utf-8", newline="\n")
         (WEB / "am" / name).write_text(am, encoding="utf-8", newline="\n")
         built.append(slug)
+
+    nf = build_page("contact", src, sections)
+    nf = re.sub(r"<main id=\"main\">.*?</main>", """<main id="main">
+    <section class="section page-first not-found">
+      <div class="container">
+        <p class="kicker">404</p>
+        <h1>This page could not be found.</h1>
+        <p class="section-sub">The link may be old or mistyped. Here is where you can go next.</p>
+        <div class="hero-actions"><a href="/" class="btn btn-primary">Go to the homepage</a><a href="/services" class="btn btn-outline-dark">See our services</a><a href="/contact" class="btn btn-outline-dark">Contact us</a></div>
+      </div>
+    </section>
+  </main>""", nf, count=1, flags=re.S)
+    nf = re.sub(r"<title>.*?</title>", "<title>Page not found | ZamanaTech</title>", nf, count=1)
+    nf = nf.replace('<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">', '<meta name="robots" content="noindex, follow">')
+    nf = re.sub(r'\s*<link rel="(?:canonical|alternate)"[^>]*>', "", nf)
+    nf = nf.replace("{{JSONLD}}", "")
+    nf = re.sub(r'<script type="application/ld\+json">.*?</script>', "", nf, flags=re.S)
+    (WEB / "404.html").write_text(nf, encoding="utf-8", newline="\n")
 
     if missing:
         print("Missing Amharic translations:", file=sys.stderr)
